@@ -10,17 +10,24 @@ export default function Home() {
   return (
     <section className="sec hero">
       <div className="in">
-        <p className="eyebrow">Recreational fencing for ages 7 to adult</p>
-        <h1 className="hero-title">
-          Pick up a blade.
-          <br />
-          <span>Move like a fencer.</span>
-        </h1>
-        <p className="hero-lead">
-          Fencing is part chess, part sprint. Our small classes teach footwork, control and
-          tactics in a friendly, safe setting. No experience needed.
-        </p>
-        <div className="row">
+        <div className="hero-top">
+          <div>
+            <p className="eyebrow">Recreational fencing for ages 7 to adult</p>
+            <h1 className="hero-title">
+              Pick up a blade.
+              <br />
+              <span>Move like a fencer.</span>
+            </h1>
+            <p className="hero-lead">
+              Fencing is part chess, part sprint. Our small classes teach footwork, control and
+              tactics in a friendly, safe setting. No experience needed.
+            </p>
+          </div>
+          <Link to="/lessons" className="hero-logo" aria-label="Vancouver Theatrical & Modern Fencing Club: see lessons">
+            <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" />
+          </Link>
+        </div>
+        <div className="row hero-buttons">
           <Link to="/master" className="btn btn-primary">See the Master</Link>
           <Link to="/lessons#clubs" className="btn btn-outline">Find a Club</Link>
         </div>

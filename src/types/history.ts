@@ -10,6 +10,8 @@ export interface HistorySection {
   title: string;
   summary: string;
   image: string;
+  /** true to show the whole thumbnail (e.g. a logo) instead of cropping it to fill. */
+  imageContain?: boolean;
   imageAlt: string;
   paragraphs?: HistoryParagraph[];
   subsections?: HistorySubsection[];

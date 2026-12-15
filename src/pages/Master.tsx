@@ -5,11 +5,6 @@ export default function Master() {
     <>
     <section className="sec">
       <div className="in master">
-        <img
-          className="master-photo"
-          src={`${import.meta.env.BASE_URL}images/master/master.png`}
-          alt="Maître Bac Tau"
-        />
         <div>
           <p className="eyebrow">The Master</p>
           <h1 className="h2">Maître Bac Tau</h1>
@@ -39,6 +34,11 @@ export default function Master() {
             ))}
           </div>
         </div>
+        <img
+          className="master-photo"
+          src={`${import.meta.env.BASE_URL}images/master/master.jpg`}
+          alt="Maître Bac Tau"
+        />
       </div>
     </section>
     <Biography />

@@ -9,12 +9,17 @@ const links = [
   { to: "/photos", label: "Photos", end: false },
 ];
 
+const logoUrl = `${import.meta.env.BASE_URL}images/logo.png`;
+
 export default function Layout() {
   return (
     <div className="site">
       <header className="site-header">
         <Link to="/" className="logo">
-          Fencing <span>Master</span>
+          <img src={logoUrl} alt="" className="logo-img" />
+          <span className="logo-text">
+            Fencing <span>Master</span>
+          </span>
         </Link>
         <nav className="nav">
           {links.map((l) => (
@@ -33,7 +38,10 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <span>© Fencing Master. All rights reserved.</span>
+        <span className="footer-brand">
+          <img src={logoUrl} alt="" className="footer-logo" />
+          © Fencing Master. All rights reserved.
+        </span>
         <Link to="/lessons">Contact &amp; locations</Link>
       </footer>
     </div>

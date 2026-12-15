@@ -9,8 +9,6 @@ export default function History() {
   const [selectedSection, setSelectedSection] = useState<
     (typeof historySections)[number] | null
   >(null);
-  // Every thumbnail is cropped to the first section's image shape, measured once it loads.
-  const [thumbRatio, setThumbRatio] = useState<number | null>(null);
 
   return (
     <section className="sec">
@@ -23,7 +21,7 @@ export default function History() {
         </p>
 
         <div className="history-row">
-          {historySections.map((section, i) => (
+          {historySections.map((section) => (
             <button
                 key={section.id}
                 className={`history-card ${
@@ -36,18 +34,9 @@ export default function History() {
                 }
                 >
                 <img
-                    className="history-image"
+                    className={section.imageContain ? "history-image contain" : "history-image"}
                     src={section.image}
                     alt={section.imageAlt}
-                    style={thumbRatio ? { aspectRatio: thumbRatio } : undefined}
-                    onLoad={
-                      i === 0
-                        ? (e) => {
-                            const img = e.currentTarget;
-                            if (img.naturalHeight) setThumbRatio(img.naturalWidth / img.naturalHeight);
-                          }
-                        : undefined
-                    }
                 />
 
                 <div className="history-content">
