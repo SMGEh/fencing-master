@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { locations, mapsUrl } from "../data/clubsData";
+import PhotoViewer from "../components/PhotoViewer";
+import type { Photo } from "../types/photos";
 import type { Location } from "../types/lessons";
 
 const withBreaks = (lines: string[]) => lines.map((line, i) => (i ? [<br key={i} />, line] : line));
@@ -35,6 +37,13 @@ const fmt = (t: string) => {
   return m ? `${h12}:${String(m).padStart(2, "0")}${suffix}` : `${h12}${suffix}`;
 };
 
+/** A club's "See the club" photos, from public/images/clubs/<club id>/. */
+const clubPhotos = (loc: Location): Photo[] =>
+  (loc.clubPhotos ?? []).map((file, i) => ({
+    src: `${import.meta.env.BASE_URL}images/clubs/${loc.id}/${encodeURIComponent(file)}`,
+    alt: `${loc.name}, photo ${i + 1}`,
+  }));
+
 const locById = (id: string) => locations.find((l) => l.id === id)!;
 const progById = (id: string) => programs.find((p) => p.id === id)!;
 
@@ -67,6 +76,8 @@ function PinIcon() {
 }
 
 export default function Lessons() {
+  // The "See the club" photo viewer: which club's photos, and which one is showing.
+  const [viewer, setViewer] = useState<{ photos: Photo[]; index: number | null }>({ photos: [], index: null });
   const [params, setParams] = useSearchParams();
   const clubParam = params.get("club");
   const selected = useMemo(
@@ -157,6 +168,15 @@ export default function Lessons() {
                   <p className="club-equip">
                     * {loc.equipmentProvided ? "Equipment provided" : "Bring your own equipment"}
                   </p>
+                  {clubPhotos(loc).length > 0 && (
+                    <button
+                      type="button"
+                      className="inline-link club-photos-link"
+                      onClick={() => setViewer({ photos: clubPhotos(loc), index: 0 })}
+                    >
+                      See the club
+                    </button>
+                  )}
                   {loc.website && (
                     <a href={loc.website} target="_blank" rel="noreferrer" className="inline-link club-site-link">
                       Visit Registration Site
@@ -298,6 +318,11 @@ export default function Lessons() {
           </div>
         </div>
       </div>
+      <PhotoViewer
+        photos={viewer.photos}
+        index={viewer.index}
+        onChange={(index) => setViewer((v) => ({ ...v, index }))}
+      />
     </section>
   );
 }

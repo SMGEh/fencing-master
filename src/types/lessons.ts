@@ -21,6 +21,11 @@ export interface Location {
   phoneHref: string;
   /** true if the club lends fencing equipment; false if fencers bring their own. */
   equipmentProvided: boolean;
+  /**
+   * Photos for the "See the club" viewer: file names in public/images/clubs/<club id>/,
+   * in the order they should appear. The link only shows once at least one is listed.
+   */
+  clubPhotos?: string[];
   /** Optional link to the club's own website. */
   website?: string;
   /** Colour used for this club on the schedule calendar. */

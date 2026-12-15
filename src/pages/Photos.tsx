@@ -1,23 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { photoTabs } from "../data/photosData";
-import type { Photo } from "../types/photos";
+import PhotoViewer, { PhotoImg } from "../components/PhotoViewer";
 
 /** How many photos show on one page of the grid. */
 const PER_PAGE = 9;
-
-/** Shows the photo, or a placeholder box if the file is missing. */
-function PhotoImg({ photo, className }: { photo: Photo; className: string }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [photo.src]);
-  if (failed) return <div className={`ph ${className}`}>Photo coming soon</div>;
-  return <img className={className} src={photo.src} alt={photo.alt} onError={() => setFailed(true)} />;
-}
 
 export default function Photos() {
   const [tabId, setTabId] = useState(photoTabs[0].id);
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const tab = photoTabs.find((t) => t.id === tabId)!;
   const photos = tab.photos;
@@ -28,24 +19,6 @@ export default function Photos() {
     setTabId(id);
     setPage(0);
   };
-
-  // Open and close the native dialog in step with `open`.
-  useEffect(() => {
-    const d = dialogRef.current;
-    if (!d) return;
-    if (open !== null && !d.open) d.showModal();
-    if (open === null && d.open) d.close();
-  }, [open]);
-
-  const step = (dir: 1 | -1) =>
-    setOpen((i) => (i === null ? i : (i + dir + photos.length) % photos.length));
-
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") step(1);
-    if (e.key === "ArrowLeft") step(-1);
-  };
-
-  const current = open !== null ? photos[open] : null;
 
   // Tab strip scrolling: the arrow buttons are disabled at either end.
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -185,38 +158,7 @@ export default function Photos() {
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        className="photo-viewer"
-        aria-label="Photo viewer"
-        onClose={() => setOpen(null)}
-        onKeyDown={onKey}
-        // Clicking the dark backdrop (the dialog itself, outside the inner frame) closes it.
-        onClick={(e) => e.target === e.currentTarget && setOpen(null)}
-      >
-        {current && (
-          <div className="photo-viewer-frame">
-            <div className="photo-viewer-head">
-              <p className="photo-viewer-title">{current.caption ?? current.alt}</p>
-              <button type="button" className="photo-viewer-close" aria-label="Close" onClick={() => setOpen(null)}>
-                ×
-              </button>
-            </div>
-            <PhotoImg photo={current} className="photo-viewer-img" />
-            <div className="photo-viewer-bar">
-              <button type="button" className="photo-viewer-nav" aria-label="Previous photo" onClick={() => step(-1)}>
-                ←
-              </button>
-              <span className="photo-viewer-count">
-                {open! + 1} / {photos.length}
-              </span>
-              <button type="button" className="photo-viewer-nav" aria-label="Next photo" onClick={() => step(1)}>
-                →
-              </button>
-            </div>
-          </div>
-        )}
-      </dialog>
+      <PhotoViewer photos={photos} index={open} onChange={setOpen} />
     </section>
   );
 }

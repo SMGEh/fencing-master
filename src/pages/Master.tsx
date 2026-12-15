@@ -1,4 +1,5 @@
-import { facts, bio, yearsFencing, yearsTeaching } from "../data/masterData"
+import { useState } from "react";
+import { facts, bio, yearsFencing, yearsTeaching, masterPhotos } from "../data/masterData"
 
 export default function Master() {
   return (
@@ -34,11 +35,7 @@ export default function Master() {
             ))}
           </div>
         </div>
-        <img
-          className="master-photo"
-          src={`${import.meta.env.BASE_URL}images/master/master.jpg`}
-          alt="Maître Bac Tau"
-        />
+        <MasterPhotos />
       </div>
     </section>
     <Biography />
@@ -58,5 +55,29 @@ function Biography() {
         ))}
       </div>
     </section>
+  );
+}
+
+/** The master's photos, one at a time, with previous/next buttons over the bottom of the photo. */
+function MasterPhotos() {
+  const [i, setI] = useState(0);
+  const photo = masterPhotos[i];
+  const step = (dir: 1 | -1) => setI((n) => (n + dir + masterPhotos.length) % masterPhotos.length);
+  return (
+    <div className="master-photos">
+      <img
+        className="master-photo"
+        src={`${import.meta.env.BASE_URL}images/master/${photo.file}`}
+        alt={photo.alt}
+        style={photo.position ? { objectPosition: photo.position } : undefined}
+      />
+      {masterPhotos.length > 1 && (
+        <div className="master-photos-bar">
+          <button type="button" aria-label="Previous photo" onClick={() => step(-1)}>←</button>
+          <span aria-live="polite">{i + 1} / {masterPhotos.length}</span>
+          <button type="button" aria-label="Next photo" onClick={() => step(1)}>→</button>
+        </div>
+      )}
+    </div>
   );
 }
