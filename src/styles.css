@@ -26,6 +26,9 @@ p { margin: 0; }
 .logo-text span { color: var(--accent-text); }
 .logo-img { width: 64px; height: 64px; object-fit: contain; }
 .footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-links { display: flex; align-items: center; gap: 20px; }
+.footer-insta { display: inline-flex; color: var(--accent-text); }
+.footer-insta:hover { color: var(--accent); }
 .footer-logo { width: 48px; height: 48px; object-fit: contain; }
 .nav { display: flex; gap: 28px; flex-wrap: wrap; font-weight: 500; }
 .nav a.active { color: var(--accent-text); border-bottom: 2px solid var(--accent-text); padding-bottom: 2px; }
