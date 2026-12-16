@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HistoryParagraph from "../components/HistoryParagraph";
 
 import { historySections } from "../data/historyData";
@@ -9,6 +9,44 @@ export default function History() {
   const [selectedSection, setSelectedSection] = useState<
     (typeof historySections)[number] | null
   >(null);
+
+  // Which cards are in view: the index of the first one, and how many fit (3 on desktop).
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [first, setFirst] = useState(0);
+  const [visible, setVisible] = useState(3);
+  const total = historySections.length;
+
+  /** Distance from the start of one card to the start of the next. */
+  const cardStep = (row: HTMLDivElement) => {
+    const [a, b] = Array.from(row.children) as HTMLElement[];
+    return b ? b.offsetLeft - a.offsetLeft : row.clientWidth;
+  };
+
+  const update = () => {
+    const row = rowRef.current;
+    if (!row) return;
+    const step = cardStep(row);
+    setFirst(Math.round(row.scrollLeft / step));
+    setVisible(Math.max(1, Math.round(row.clientWidth / step)));
+  };
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (index: number) => {
+    const row = rowRef.current;
+    if (!row) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: index * cardStep(row), behavior: reduced ? "auto" : "smooth" });
+  };
+
+  // One dot per stopping point, e.g. 5 cards shown 3 at a time = 3 stops.
+  const stops = Math.max(1, total - visible + 1);
 
   return (
     <section className="sec">
@@ -20,7 +58,7 @@ export default function History() {
           from its ancient origins to the modern sport we know today.
         </p>
 
-        <div className="history-row">
+        <div className="history-row" ref={rowRef} onScroll={update}>
           {historySections.map((section) => (
             <button
                 key={section.id}
@@ -47,6 +85,26 @@ export default function History() {
                 </button>
           ))}
         </div>
+        {visible < total && (
+          <div className="history-controls">
+            <button type="button" aria-label="Previous sections" disabled={first === 0} onClick={() => goTo(first - 1)}>
+              ←
+            </button>
+            {Array.from({ length: stops }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={i === first ? "hero-dot active" : "hero-dot"}
+                aria-label={`Go to position ${i + 1} of ${stops}`}
+                aria-current={i === first ? "true" : undefined}
+                onClick={() => goTo(i)}
+              />
+            ))}
+            <button type="button" aria-label="Next sections" disabled={first >= stops - 1} onClick={() => goTo(first + 1)}>
+              →
+            </button>
+          </div>
+        )}
             {selectedSection && (
                 <div className="history-expanded">
                     <h2 className="h2">{selectedSection.title}</h2>

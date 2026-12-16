@@ -163,4 +163,19 @@ export const historySections:HistorySection[] = [
       }
     ]
   },
+  {
+    id: "horseman",
+    title: "Horseman with Espadron",
+    summary: "Follow the remarkable journey of the 1914 portrait of Pierre de Coubertin, founder of the modern Olympics.",
+    image: `${import.meta.env.BASE_URL}images/historyThumb/history4.jpg`,
+    imageAlt: "Painting of Pierre de Coubertin holding a sword beside a rearing horse",
+    paragraphs: [
+      {text: "In 1912, Modern Pentathlon appeared in the Olympic program for the first time. As is well known, Pierre de Coubertin was the creator of this sport, personifying the idea of military training. An athlete should be a skillful rider, able to meet his competitor in a fencing bout, to shoot at him with a pistol without a miss, and then to escape from pursuit by swimming across the river and cross-country running."},
+      {text: "A little later, a new idea occurred to Coubertin: to introduce horseback fencing to the Olympic program. This idea became the motive for the creation, in 1914, of the only painting of Pierre de Coubertin done in his lifetime. This portrait was painted by the Belgian artist Jacques de Lalaing, who shortly before this oil painting had done a pastel portrait of Coubertin as a fencer."},
+      {text: "In 1938, shortly after the death of Pierre de Coubertin, his wife donated the painting to the Museum of the Olympic Games in Lausanne. Then began an adventure for this canvas. In 1939, it was loaned by the International Olympic Committee to the German National Olympic Committee, along with other objects, to appear in an exhibition on sports held in Berlin. However, it was not fated to return to the Olympic Museum because of the beginning of World War II. We should be grateful to Dr. Carl Diem, Secretary of the German NOC: he removed it from its frame and stored it in the cellars of the Olympic Stadium. It was thus saved from destruction. At the end of the war it was recovered in very poor condition by the American occupation authorities. Only on February 12, 1948, with the help of the Swiss legation in Germany, was it returned to Lausanne.", image: `${import.meta.env.BASE_URL}images/horseman/horseman0.jpg`, imageAlt: "Horseman with Espadron, the 1914 portrait of Pierre de Coubertin by Jacques de Lalaing", imageSide: "right"},
+      {text: "However, its adventure was not over. As it was considered too large to be properly displayed in the Olympic Museum in Lausanne, Sigfrid Edström, President of the IOC, offered it to a museum in California. The donation ceremony took place in Los Angeles on November 1, 1951. Shortly after, track of the painting was lost and it seemed that everyone forgot about it. For almost four decades nothing was known about the canvas. Only in December 1993 did a person call the IOC and inform it of the existence of the painting and the possibility of acquiring it. The IOC bought it back. Meanwhile, the canvas had been affixed to a support which had been cut into three sections."},
+      {text: "Only after restoration did it take its place in the exposition of the new Olympic Museum in Lausanne, on January 23, 1995."},
+      {text: "Coubertin's idea to introduce horseback fencing to the Olympic program was never implemented. But his portrait as \"a knight with two qualities\" proved to be an invaluable relic for the Olympic movement."},
+    ],
+  },
 ];
