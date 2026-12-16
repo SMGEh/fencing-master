@@ -7,6 +7,7 @@ const links = [
   { to: "/history", label: "History", end: false },
   { to: "/books", label: "Books", end: false },
   { to: "/photos", label: "Photos", end: false },
+  { to: "/donations", label: "IOA Donations", end: false },
 ];
 
 const logoUrl = `${import.meta.env.BASE_URL}images/logo.png`;

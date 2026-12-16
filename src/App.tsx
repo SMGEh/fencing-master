@@ -6,6 +6,7 @@ import Lessons from "./pages/Lessons";
 import History from "./pages/History";
 import Books from "./pages/Book";
 import Photos from "./pages/Photos";
+import Donations from "./pages/Donations";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="history" element={<History />} />
         <Route path="books" element={<Books />} />
         <Route path="photos" element={<Photos />} />
+        <Route path="donations" element={<Donations />} />
       </Route>
     </Routes>
   );

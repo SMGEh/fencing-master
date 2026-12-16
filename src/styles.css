@@ -318,3 +318,17 @@ p { margin: 0; }
   .photo-pager { gap: 12px; }
   .photo-pager .btn { padding: 0 16px; }
 }
+
+/* Donations to the IOA */
+.donations { display: grid; gap: 24px; }
+.donation { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px 36px; align-items: start; }
+.donation-photo { display: block; width: 240px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
+/* Short facts side by side, with the last one (physical condition) on its own full-width row. */
+.donation-details { grid-column: 1 / -1; margin: 0; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; }
+.donation-details > :last-child { grid-column: 1 / -1; }
+.donation-details dt { font-size: 14px; font-weight: 600; color: var(--text); }
+.donation-details dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 700px) {
+  .donation { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .donation-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
